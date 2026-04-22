@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Histórico de Preços - {{ alert.product.product_name }}{% endblock %}
+
+{% block content %}
+<header class="dashboard-header">
+    <h2>{{ alert.product.product_name }}</h2>
+    <p>
+        <a href="{{ alert.product.product_url }}" target="_blank" rel="noopener noreferrer">Ver página do produto <i class="fas fa-external-link-alt"></i></a>
+    </p>
+    <a href="{% url 'dashboard' %}" class="btn btn-primary-outline" style="margin-top: 1rem;">&larr; Voltar para o Painel</a>
+</header>
+
+<section class="alert-list-container">
+    <h3>Histórico de Verificações</h3>
+    
+    {% if history %}
+        <div class="alert-card">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="text-align: left; border-bottom: 2px solid var(--border-color);">
+                        <th style="padding: 0.75rem;">Data da Verificação</th>
+                        <th style="padding: 0.75rem;">Preço Encontrado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for check in history %}
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 0.75rem;">{{ check.checked_at|date:"d/m/Y, H:i" }}</td>
+                            <td style="padding: 0.75rem;"><strong>R$ {{ check.price }}</strong></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-history"></i>
+            <p>Ainda não há nenhum histórico de preço para este alerta.</p>
+            <p>Aguarde a próxima verificação automática.</p>
+        </div>
+    {% endif %}
+</section>
+
+{% endblock %}

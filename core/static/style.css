@@ -1,0 +1,204 @@
+/* ==========================================================================
+   1. Variáveis Globais e Reset Moderno
+   ========================================================================== */
+:root {
+    --primary-color: #28a745;
+    --primary-color-dark: #218838;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --background-color: #f8f9fa;
+    --surface-color: #ffffff;
+    --text-color: #212529;
+    --text-light: #6c757d;
+    --border-color: #dee2e6;
+    --font-family: 'Inter', sans-serif;
+    --radius: 0.5rem; /* 8px */
+    --shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.06); /* 4px 20px */
+}
+
+/* OTIMIZAÇÃO: Reset moderno para consistência entre navegadores */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+body, h1, h2, h3, h4, p {
+    margin: 0;
+}
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. Layout e Navegação
+   ========================================================================== */
+.container {
+    width: 100%;
+    max-width: 56.25rem; /* 900px */
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem; /* 20px */
+    padding-right: 1.25rem;
+}
+
+.navbar {
+    background-color: var(--surface-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.9375rem 0; /* 15px */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    text-decoration: none;
+}
+.nav-brand .fa-tags { color: var(--primary-color); }
+.nav-links { display: flex; align-items: center; gap: 1.25rem; /* 20px */ }
+.nav-links a, .nav-logout-btn {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+.nav-links a:hover { color: var(--text-color); }
+.nav-logout-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+    font-family: inherit;
+    padding: 0;
+}
+
+.content-container {
+    padding-top: 3.125rem; /* 50px */
+    padding-bottom: 3.125rem;
+}
+
+/* ==========================================================================
+   3. Componentes Reutilizáveis (Botões, Formulários, Alertas)
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem; /* 12px 24px */
+    border-radius: var(--radius);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.btn-primary { background-color: var(--primary-color); color: white; }
+.btn-primary:hover {
+    background-color: var(--primary-color-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 0.25rem 0.625rem rgba(40, 167, 69, 0.3);
+}
+.btn-primary-outline { border-color: var(--primary-color); color: var(--primary-color); }
+.btn-primary-outline:hover { background-color: var(--primary-color); color: white; }
+.btn-large { font-size: 1.1rem; padding: 0.9375rem 1.875rem; /* 15px 30px */ }
+.btn-full { width: 100%; text-align: center; }
+
+.form-container { max-width: 28.125rem; margin: 2.5rem auto; } /* 450px 40px */
+.form-card {
+    background-color: var(--surface-color);
+    padding: 1.875rem 2.5rem; /* 30px 40px */
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.form-card h2 { text-align: center; margin-bottom: 0.625rem; }
+.form-card p { text-align: center; color: var(--text-light); margin-bottom: 1.875rem; }
+.form-group { margin-bottom: 1.25rem; } /* 20px */
+.form-group label { display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem; }
+.form-card input, .form-card select {
+    width: 100%;
+    padding: 0.75rem; /* 12px */
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-card input:focus, .form-card select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.15);
+}
+.form-footer { text-align: center; margin-top: 1.25rem; font-size: 0.9rem; }
+.form-group-inline { display: flex; gap: 1.25rem; }
+.form-group-inline .form-group { flex: 1; }
+.form-errors { color: var(--danger-color); font-size: 0.8rem; margin-top: 0.25rem; }
+
+.messages { margin-bottom: 1.875rem; }
+.alert { padding: 0.9375rem 1.25rem; border-radius: var(--radius); border: 1px solid transparent; }
+.alert-success { background-color: #d4edda; border-color: #c3e6cb; color: #155724; }
+.alert-error, .alert-danger { background-color: #f8d7da; border-color: #f5c6cb; color: #721c24; }
+
+/* ==========================================================================
+   4. Estilos Específicos das Páginas
+   ========================================================================== */
+.hero-section { text-align: center; padding: 5rem 0; }
+.hero-section h1 { font-size: 3.5rem; font-weight: 700; margin-bottom: 1.25rem; }
+.hero-section .subtitle { font-size: 1.2rem; color: var(--text-light); max-width: 37.5rem; margin: 0 auto 2.5rem auto; }
+
+.dashboard-header { margin-bottom: 2.5rem; }
+.dashboard-header h2 { font-size: 2.5rem; font-weight: 700; }
+.form-card-highlight { border: 2px solid var(--primary-color); box-shadow: 0 0.375rem 1.5625rem rgba(40, 167, 69, 0.1); }
+.form-card-highlight h3 { text-align: center; margin-bottom: 1.25rem; font-weight: 600; }
+
+.alert-list-container { margin-top: 3.125rem; }
+.alert-list-container h3 { font-size: 1.8rem; margin-bottom: 1.25rem; }
+.alert-card {
+    background-color: var(--surface-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+.alert-info { flex: 2; min-width: 15.625rem; }
+.alert-product-name { font-weight: 600; font-size: 1.1rem; margin-bottom: 0.3125rem; }
+.alert-url a { color: var(--text-light); font-size: 0.9rem; text-decoration: none; }
+.alert-url a:hover { text-decoration: underline; }
+.alert-details { flex: 3; display: flex; justify-content: space-around; gap: 1rem; }
+.detail-item { text-align: center; }
+.detail-item span { font-size: 0.8rem; color: var(--text-light); text-transform: uppercase; display: block; }
+.detail-item strong { font-size: 1.1rem; font-weight: 600; }
+.status-active { color: var(--primary-color); }
+.status-inactive { color: var(--text-light); }
+.empty-state {
+    background-color: var(--surface-color);
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius);
+    padding: 3.75rem 2.5rem;
+    text-align: center;
+    color: var(--text-light);
+}
+.empty-state .fas { font-size: 3rem; margin-bottom: 1.25rem; opacity: 0.5; }
+
+/* ==========================================================================
+   5. Responsividade
+   ========================================================================== */
+@media (max-width: 768px) {
+    .hero-section h1 { font-size: 2.5rem; }
+    .alert-card { flex-direction: column; align-items: flex-start; }
+    .alert-details { width: 100%; justify-content: space-between; margin-top: 1.25rem; }
+    .form-group-inline { flex-direction: column; gap: 0; }
+    .nav-container { flex-direction: column; gap: 0.625rem; }
+}

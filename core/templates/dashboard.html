@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Meu Painel - PriceTrack{% endblock %}
+
+{% block content %}
+<header class="dashboard-header">
+    <h2>Olá, {{ user.first_name }}!</h2>
+    <p>Adicione um novo alerta ou gerencie os existentes abaixo.</p>
+</header>
+
+<section class="form-card form-card-highlight">
+    <h3><i class="fas fa-plus-circle"></i> Criar Novo Alerta</h3>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            {{ form.product_url.label_tag }}
+            {{ form.product_url }}
+        </div>
+        <div class="form-group-inline">
+            <div class="form-group">
+                {{ form.min_price.label_tag }}
+                {{ form.min_price }}
+            </div>
+            <div class="form-group">
+                {{ form.max_price.label_tag }}
+                {{ form.max_price }}
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Adicionar Alerta</button>
+    </form>
+</section>
+
+<section class="alert-list-container">
+    <h3>Seus Alertas Ativos</h3>
+
+    {% for alert in alerts %}
+        <div class="alert-card">
+            <div class="alert-info">
+                <p class="alert-product-name">{{ alert.product.product_name|default:"Produto sem nome"|truncatechars:60 }}</p>
+                <small class="alert-url">
+                    <a href="{{ alert.product.product_url }}" target="_blank" rel="noopener noreferrer">Ver Produto <i class="fas fa-external-link-alt"></i></a>
+                    <span style="margin: 0 10px;">|</span>
+                    <a href="{% url 'alert_detail' alert.id %}">Ver Histórico</a>
+                </small>
+            </div>
+
+            <div class="alert-details">
+                <div class="detail-item">
+                    <span>Último Preço</span>
+                    <strong>R$ {{ alert.product.last_price|default:"N/A" }}</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Faixa Desejada</span>
+                    <strong>R$ {{ alert.min_price }} - R$ {{ alert.max_price }}</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Status</span>
+                    {% if alert.is_active %}
+                        <strong class="status-active"><i class="fas fa-bell"></i> Ativo</strong>
+                    {% else %}
+                        <strong class="status-inactive"><i class="fas fa-bell-slash"></i> Inativo</strong>
+                    {% endif %}
+                </div>
+            </div>
+        </div> {% empty %}
+        <div class="empty-state">
+            <i class="fas fa-search-dollar"></i>
+            <p>Você ainda não tem nenhum alerta ativo.</p>
+            <p>Use o formulário acima para começar a monitorar!</p>
+        </div>
+    {% endfor %}
+
+</section>
+
+{% endblock %}
